@@ -49,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
+      // Invalidate all queries to ensure fresh data for the new user
+      queryClient.invalidateQueries();
       toast({
         title: "Login successful",
         description: `Welcome back, ${user.fullName}!`,
@@ -70,6 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(["/api/user"], user);
+      // Invalidate all queries to ensure fresh data for the new user
+      queryClient.invalidateQueries();
       toast({
         title: "Registration successful",
         description: `Welcome, ${user.fullName}!`,
@@ -90,6 +94,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: () => {
       queryClient.setQueryData(["/api/user"], null);
+      // Clear all cached data on logout
+      queryClient.clear();
       toast({
         title: "Logged out",
         description: "You have been successfully logged out",
