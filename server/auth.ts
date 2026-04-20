@@ -50,7 +50,8 @@ export function setupAuth(app: Express) {
   passport.use(
     new LocalStrategy(async (username, password, done) => {
       try {
-        const user = await storage.getUserByUsername(username);
+        const normalizedUsername = username.toLowerCase().trim();
+        const user = await storage.getUserByUsername(normalizedUsername);
         if (!user || !(await comparePasswords(password, user.password))) {
           return done(null, false);
         } else {
@@ -75,18 +76,19 @@ export function setupAuth(app: Express) {
   app.post("/api/register", async (req, res, next) => {
     try {
       const { username, password, email, fullName } = req.body;
+      const normalizedUsername = username?.toLowerCase().trim();
       
-      if (!username || !password || !email || !fullName) {
+      if (!normalizedUsername || !password || !email || !fullName) {
         return res.status(400).json({ message: "All fields are required" });
       }
 
-      const existingUser = await storage.getUserByUsername(username);
+      const existingUser = await storage.getUserByUsername(normalizedUsername);
       if (existingUser) {
         return res.status(400).json({ message: "Username already exists" });
       }
 
       const user = await storage.createUser({
-        username,
+        username: normalizedUsername,
         password: await hashPassword(password),
         email,
         fullName
