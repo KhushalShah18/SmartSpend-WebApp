@@ -25,7 +25,7 @@ npm install
 docker run -d \
   --name smartspend-postgres \
   -e POSTGRES_USER=smartspend \
-  -e POSTGRES_PASSWORD=secret \
+  -e POSTGRES_PASSWORD=<secret> \
   -e POSTGRES_DB=smartspend \
   -p 5432:5432 \
   -v smartspend-db:/var/lib/postgresql/data \
@@ -49,7 +49,7 @@ services:
     container_name: smartspend-postgres
     environment:
       POSTGRES_USER: smartspend
-      POSTGRES_PASSWORD: secret
+      POSTGRES_PASSWORD: <secret>
       POSTGRES_DB: smartspend
     ports:
       - "5432:5432"
@@ -69,7 +69,7 @@ docker-compose up -d
 
 ```bash
 # Set database connection
-export DATABASE_URL="postgres://smartspend:secret@localhost:5432/smartspend"
+export DATABASE_URL="postgres://smartspend:<secret>@localhost:5432/smartspend"
 
 # Optional: Set secure session secret (generate a random one)
 export SESSION_SECRET="$(openssl rand -base64 32)"
@@ -237,9 +237,9 @@ For production deployment to Azure:
 
 ```bash
 # Full setup in one go
-docker run -d --name smartspend-postgres -e POSTGRES_USER=smartspend -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=smartspend -p 5432:5432 -v smartspend-db:/var/lib/postgresql/data postgres:16
+docker run -d --name smartspend-postgres -e POSTGRES_USER=smartspend -e POSTGRES_PASSWORD=<secret> -e POSTGRES_DB=smartspend -p 5432:5432 -v smartspend-db:/var/lib/postgresql/data postgres:16
 sleep 5
-export DATABASE_URL="postgres://smartspend:secret@localhost:5432/smartspend"
+export DATABASE_URL="postgres://smartspend:<secret>@localhost:5432/smartspend"
 export PORT=5001
 npm install
 npm run db:push
